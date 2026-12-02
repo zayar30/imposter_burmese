@@ -1,7 +1,7 @@
 import Icon from "./Icon";
 import Alert from "./Alert";
 
-export default function SetupScreen({ t, language, players, imposterCountMode, customImposterCount, showSettings, setShowSettings, alert, clearAlert, setImposterCountMode, setCustomImposterCount, changeLanguage, updatePlayer, removePlayer, addPlayer, startRound }) {
+export default function SetupScreen({ t, language, players, imposterCountMode, customImposterCount, showSettings, setShowSettings, alert, clearAlert, setImposterCountMode, setCustomImposterCount, changeLanguage, updatePlayer, removePlayer, addPlayer, startRound, onMultiplayer }) {
   return (
     <main className="app-shell setup-layout">
       <header className="brand">
@@ -40,6 +40,9 @@ export default function SetupScreen({ t, language, players, imposterCountMode, c
         </div></div>}
       </section>
       <button className="primary-button" onClick={startRound}>{t.start}</button>
+      <button className="secondary-button multiplayer-entry" onClick={onMultiplayer}>
+        {language === "my" ? "သူငယ်ချင်းများနှင့် ကစားမည်" : "Play with friends"}
+      </button>
       {showSettings && (
         <div className="settings-backdrop" role="presentation" onMouseDown={() => setShowSettings(false)}>
           <section className="settings-sheet" role="dialog" aria-modal="true" aria-label={t.settings} onMouseDown={(event) => event.stopPropagation()}>

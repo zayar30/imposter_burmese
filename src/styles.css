@@ -511,6 +511,116 @@ button { cursor: pointer; }
 .answer-card span, .answer-card small { color: #8994aa; }
 .answer-card strong { color: #ed6677; font-size: 20px; }
 
+.multiplayer-shell { width: min(100%, 620px); }
+.multiplayer-entry { margin-top: 10px; }
+.multiplayer-choice { display: grid; gap: 12px; }
+.multiplayer-mode {
+  display: grid;
+  width: 100%;
+  gap: 8px;
+  color: #e9edf7;
+  text-align: left;
+}
+.multiplayer-mode strong { font-size: 18px; }
+.multiplayer-mode span, .multiplayer-note { color: #9aa4b7; font-size: 13px; line-height: 1.8; }
+.multiplayer-note { margin: 8px 0; text-align: center; }
+.multiplayer-connect { display: grid; gap: 12px; }
+.multiplayer-field { display: grid; gap: 8px; color: #abb5c7; font-size: 13px; }
+.multiplayer-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid #30394d;
+  border-radius: 12px;
+  outline: 0;
+  color: #edf1fa;
+  background: #111521;
+}
+.multiplayer-lobby { display: grid; gap: 12px; }
+.multiplayer-player-list { display: grid; gap: 8px; }
+.multiplayer-player-list .player-row { color: #edf1fa; }
+.host-label { margin-left: auto; color: #efb84a; font-size: 12px; }
+.room-code {
+  padding: 12px;
+  border: 1px dashed #efb84a;
+  border-radius: 12px;
+  color: #efb84a;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-align: center;
+}
+.qr-card {
+  display: grid;
+  place-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px auto;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fff;
+}
+.qr-card svg { display: block; width: min(260px, 70vw); height: auto; }
+.local-invite { display: grid; gap: 10px; }
+.room-leave-button { margin-top: 4px; }
+.multiplayer-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid #8e3d4c;
+  border-radius: 12px;
+  color: #ffd3d8;
+  background: #391d27;
+  line-height: 1.6;
+}
+.multiplayer-error button {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  background: transparent;
+  font-size: 22px;
+}
+.multiplayer-game { width: 100%; gap: 12px; }
+.multiplayer-game .secret-card { margin: 8px auto; }
+.multiplayer-actions { display: grid; width: 100%; gap: 10px; margin-top: auto; }
+.multiplayer-voting { display: grid; gap: 12px; }
+.multiplayer-voting .screen-title { margin: 8px 0; text-align: center; }
+.vote-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 7px;
+  border: 1px solid #252d40;
+  border-radius: 12px;
+  color: #edf1fa;
+  background: #171c29;
+  text-align: left;
+}
+.vote-choice strong { flex: 1; }
+.vote-choice > span:last-child { color: #efb84a; font-size: 12px; }
+.vote-choice.selected { border-color: #efb84a; }
+.qr-scanner-backdrop {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(5, 8, 14, .82);
+}
+.qr-scanner { width: min(100%, 440px); max-height: 90dvh; overflow-y: auto; }
+.qr-scanner h2 { margin-top: 0; }
+.qr-scanner [id^="qr-reader-"] { width: 100%; }
+.qr-scanner video { max-width: 100%; border-radius: 12px; }
+.qr-scanner .secondary-button { margin-top: 12px; }
+
 @media (max-height: 700px) {
   .app-shell { padding-top: 14px; }
   .secret-card { width: min(68vw, 280px); }
@@ -543,6 +653,7 @@ button { cursor: pointer; }
   }
   .setup-layout > .brand,
   .setup-layout > .primary-button,
+  .setup-layout > .multiplayer-entry,
   .setup-layout > .settings-backdrop,
   .setup-layout > .alert-backdrop { grid-column: 1 / -1; }
   .setup-layout > .card:nth-of-type(1) { grid-column: 1; }

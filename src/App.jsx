@@ -5,6 +5,7 @@ import DiscussionScreen from "./components/DiscussionScreen";
 import ResultScreen from "./components/ResultScreen";
 import SetupScreen from "./components/SetupScreen";
 import VotingScreen from "./components/VotingScreen";
+import MultiplayerScreen from "./components/MultiplayerScreen";
 
 const shuffle = (items) =>
   [...items].sort(() => Math.random() - 0.5);
@@ -115,6 +116,7 @@ export default function App() {
   const [customImposterCount, setCustomImposterCount] = useState(1);
   const [alert, setAlert] = useState(null);
   const [showSettings, setShowSettings] = useState(false);
+  const [showMultiplayer, setShowMultiplayer] = useState(false);
   const [seconds, setSeconds] = useState(180);
   const [round, setRound] = useState(null);
   const [cardIndex, setCardIndex] = useState(0);
@@ -226,6 +228,10 @@ export default function App() {
     return [...selectedNames].sort((a, b) => (votes[b] ?? 0) - (votes[a] ?? 0))[0];
   }, [selectedNames, votes]);
 
+  if (showMultiplayer) {
+    return <MultiplayerScreen language={language} onBack={() => setShowMultiplayer(false)} />;
+  }
+
   if (phase === "setup") {
     return (
       <SetupScreen
@@ -245,6 +251,7 @@ export default function App() {
         removePlayer={removePlayer}
         addPlayer={addPlayer}
         startRound={startRound}
+        onMultiplayer={() => setShowMultiplayer(true)}
       />
     );
   }
