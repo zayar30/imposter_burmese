@@ -1,0 +1,18 @@
+{
+  "name": "IMPOSTER",
+  "short_name": "Imposter",
+  "description": "A Burmese-language social deduction party game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d111b",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "./icons/imposter.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
